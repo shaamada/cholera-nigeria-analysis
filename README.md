@@ -18,10 +18,10 @@ notebooks/
   03_hotspots_gi_star.ipynb          weekly Getis-Ord Gi* hot/cold spots
   04_rainfall_and_lags.ipynb         CHIRPS weekly rainfall, lagged correlations
 data/
-  sample/       3 NCDC reports (weeks 34, 42, 52) so notebook 01 runs without the full set
   boundaries/   OCHA admin-1 shapefile (37 features)
-  processed/    CSV outputs of the notebooks (committed)
+  processed/    CSV outputs of the notebooks
 results/        figures
+reports/        pdf reports detailing cholera numbers
 ```
 
 Notebooks are self-contained: each defines its own functions, with docstrings listing **Inputs / Parameters / Outputs**. Run them in order; each reads the CSVs written by the previous one.
@@ -50,7 +50,7 @@ Main packages: pandas, numpy, scipy, matplotlib, geopandas, libpysal, esda, rast
 
 - **Extraction:** weekly counts are read from the sentence "In the reporting week, N states reported X suspected cases - State (n), ..." in each report; the state table is used as a cross-check. Epi weeks run Monday to Sunday (week 1 of 2021 starts 2021-01-04).
 - **Trend:** Mann-Kendall test (Kendall tau-b via `scipy.stats.kendalltau`).
-- **Hot spots:** Getis-Ord Gi* with a fixed-distance band and binary weights including the focal state, in the Africa Albers Equal Area projection (ESRI:102022). Confidence bins at |z| >= 1.645 / 1.960 / 2.576 (90 / 95 / 99%). The default band is the smallest distance that gives every state at least one neighbour (about 195 km). An optional cross-check against `esda` is included.
+- **Hot spots:** Getis-Ord Gi* with a fixed-distance band and binary weights including the focal state, in the Africa Albers Equal Area projection (ESRI:102022). Confidence bins at |z| >= 1.645 / 1.960 / 2.576 (90 / 95 / 99%). The default band is the smallest distance that gives every state at least one neighbour (about 195 km).
 - **Rainfall:** CHIRPS v3 daily (`UCSB-CHC/CHIRPS/V3/DAILY_SAT`, 0.05 degrees) summed to epi weeks and averaged over each state.
 - **Lags:** Pearson and Spearman correlation of weekly cases with rainfall lagged 0 to 4 weeks, for the six states with the most cases.
 
@@ -61,8 +61,6 @@ Main packages: pandas, numpy, scipy, matplotlib, geopandas, libpysal, esda, rast
 | Weekly cholera counts | NCDC cholera situation reports | 24 weeks of 2021 (24, 25, 27, 30, 32-49, 51, 52) x 37 states = 888 rows |
 | Admin-1 boundaries | OCHA / HDX Common Operational Datasets | check the licence on HDX before reuse |
 | Rainfall | CHIRPS v3 (UCSB Climate Hazards Center) via Google Earth Engine | public domain |
-
-Missing weeks: 26, 28, 29 (monthly update), 31 and 50 were not available. The longest unbroken run is weeks 32-49 (18 weeks, 16,638 cases), which is the window used for trends and hot spots.
 
 ## Key results
 
@@ -90,4 +88,3 @@ Figures: `results/fig_epicurve.png`, `fig_state_timeseries.png`, `fig_gi_star_we
 - Add more years of NCDC reports to give each state more weeks.
 - Space-time analysis in Python (space-time cube, emerging hot spots) and dynamic time warping between rainfall and case series.
 - Add a Lake Chad water-extent layer to test the basin hypothesis directly.
-- Interactive map of weekly cases and hot spots (e.g. folium).

@@ -1,0 +1,37 @@
+[project]
+name = "cholera-nigeria"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Shaam Adam" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "dtaidistance>=2.5.1",
+    "earthengine-api>=1.7.57",
+    "esda>=2.10.0",
+    "folium>=1.0.0",
+    "geopandas>=1.2.1",
+    "libpysal>=4.15.1",
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "pandas>=3.1.2",
+    "pymannkendall>=1.4.3",
+    "rasterio>=1.5.2",
+    "rasterstats>=0.23.0",
+    "scipy>=1.18.1",
+]
+
+[project.scripts]
+cholera-nigeria = "cholera_nigeria:main"
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.4.0",
+    "pytest>=9.2.0",
+]

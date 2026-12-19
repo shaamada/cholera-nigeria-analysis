@@ -1,0 +1,18 @@
+# Python / environment
+.venv/
+__pycache__/
+*.pyc
+.env
+.python-version
+.git
+
+# Jupyter / editors / OS
+.ipynb_checkpoints/
+.vscode/
+.DS_Store
+
+# Project data not committed
+/data/raw/
+/data/chirps_daily/  # any daily rainfall downloads
+*.nc
+*.tif

@@ -69,7 +69,10 @@ Main packages: pandas, numpy, scipy, matplotlib, geopandas, libpysal, esda, rast
 - **Hot spots:** weekly Gi* flags north-central states (Bauchi, Kano, Jigawa, Gombe, Plateau) in weeks 32-36 and north-western states (Katsina, Zamfara) around week 40. The number of hot-spot states per week declines from 5-7 early in the window to about 2-4 late.
 - **Rainfall:** weekly cases and rainfall rise and fall together through the rainy season in the northern states. Correlations with lagged rainfall are positive in all six states examined (Spearman roughly 0.4 to 0.85, Borno about 0.1-0.2).
 
-Figures: `results/fig_epicurve.png`, `fig_state_timeseries.png`, `fig_gi_star_weeks.png`, `fig_hotspot_counts.png`, `fig_rain_cases_top_states.png`, `fig_lag_correlation.png`.
+![Weekly epidemic curve](results/fig_epicurve.png)
+![Top states over time](results/fig_state_timeseries.png)
+![Weekly Gi* hot spots](results/fig_gi_star_weeks.png)
+![Rainfall and cases](results/fig_rain_cases_top_states.png)
 
 ## Limitations
 

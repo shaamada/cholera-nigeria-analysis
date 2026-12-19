@@ -22,30 +22,20 @@ data/
   boundaries/   OCHA admin-1 shapefile (37 features)
   processed/    CSV outputs of the notebooks (committed)
 results/        figures
-reports/        full set of 26 NCDC PDFs (not committed, see .gitignore)
 ```
 
 Notebooks are self-contained: each defines its own functions, with docstrings listing **Inputs / Parameters / Outputs**. Run them in order; each reads the CSVs written by the previous one.
 
 ## Setup
 
-Python 3.12 with [uv](https://docs.astral.sh/uv/).
+Python with [uv](https://docs.astral.sh/uv/).
 
 ```bash
 brew install poppler          # provides pdftotext (macOS); apt install poppler-utils on Linux
 uv sync
-uv run jupyter lab
 ```
 
 Main packages: pandas, numpy, scipy, matplotlib, geopandas, libpysal, esda, rasterio, rasterstats, earthengine-api.
-
-**Earth Engine is only needed to re-download rainfall.** `data/processed/rainfall_weekly_state.csv` is committed, so notebook 04 runs without an account. To refresh it, authenticate once (`earthengine authenticate`), set your own Google Cloud project ID, and set `REFRESH = True` in the notebook:
-
-```bash
-export EE_PROJECT=your-cloud-project-id
-```
-
-**No PDFs?** Notebook 01 falls back to `data/sample/` and runs its self-checks on those three reports.
 
 ## What each notebook does
 
@@ -101,7 +91,3 @@ Figures: `results/fig_epicurve.png`, `fig_state_timeseries.png`, `fig_gi_star_we
 - Space-time analysis in Python (space-time cube, emerging hot spots) and dynamic time warping between rainfall and case series.
 - Add a Lake Chad water-extent layer to test the basin hypothesis directly.
 - Interactive map of weekly cases and hot spots (e.g. folium).
-
-## Licence and credits
-
-Code: add a licence file (MIT suggested). Case data: Nigeria Centre for Disease Control (NCDC). Boundaries: OCHA. Rainfall: Climate Hazards Center, UC Santa Barbara (CHIRPS).
